@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -29,6 +30,13 @@ import com.hackathon.ui.component.TbcCard
 import com.hackathon.ui.component.TbcTextField
 import com.hackathon.ui.theme.TbcTheme
 
+object LoginTestTags {
+    const val Screen = "login_screen"
+    const val EmailField = "login_email_field"
+    const val PasswordField = "login_password_field"
+    const val LoginButton = "login_button"
+}
+
 @Composable
 fun LoginScreen(
     viewModel: LoginViewModel = hiltViewModel(),
@@ -44,14 +52,16 @@ fun LoginScreen(
             when (effect) {
                 is LoginSideEffect.NavigateToParentDashboard -> onNavigateToParent()
                 is LoginSideEffect.NavigateToChildDashboard -> onNavigateToChild()
-                is LoginSideEffect.ShowError -> {  }
+                is LoginSideEffect.ShowError -> { }
             }
         }
     }
 
     LoginContent(
         state = state,
-        onEvent = viewModel::onEvent
+        onEvent = viewModel::onEvent,
+        onRegisterClick = onRegisterClick,
+        onForgotPasswordClick = onForgotPasswordClick
     )
 }
 
@@ -59,6 +69,8 @@ fun LoginScreen(
 private fun LoginContent(
     state: LoginState,
     onEvent: (LoginEvent) -> Unit,
+    onRegisterClick: () -> Unit,
+    onForgotPasswordClick: () -> Unit,
 ) {
     val colors = TbcTheme.colors
     val spacing = TbcTheme.spacing
@@ -68,6 +80,7 @@ private fun LoginContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .testTag(LoginTestTags.Screen)
             .background(colors.loginBackground)
             .imePadding()
     ) {
@@ -103,7 +116,8 @@ private fun LoginContent(
                     placeholder = stringResource(id = R.string.login_email_label),
                     leadingIcon = icons.Email,
                     isError = state.emailError != null,
-                    errorMessage = state.emailError?.let { stringResource(id = it) }
+                    errorMessage = state.emailError?.let { stringResource(id = it) },
+                    modifier = Modifier.testTag(LoginTestTags.EmailField)
                 )
 
                 Spacer(modifier = Modifier.height(spacing.spacing24))
@@ -119,7 +133,8 @@ private fun LoginContent(
                     onPasswordVisibilityClick = { onEvent(LoginEvent.OnPasswordToggle) },
                     visualTransformation = if (state.isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     isError = state.passwordError != null,
-                    errorMessage = state.passwordError?.let { stringResource(id = it) }
+                    errorMessage = state.passwordError?.let { stringResource(id = it) },
+                    modifier = Modifier.testTag(LoginTestTags.PasswordField)
                 )
 
                 Spacer(modifier = Modifier.height(spacing.spacing16))
@@ -132,13 +147,19 @@ private fun LoginContent(
                         text = stringResource(id = R.string.login_signup_text),
                         style = typography.subtitle,
                         color = colors.loginCardSubtitle,
-                        modifier = Modifier.clickable { onEvent(LoginEvent.OnRegisterClick) }
+                        modifier = Modifier.clickable {
+                            onEvent(LoginEvent.OnRegisterClick)
+                            onRegisterClick()
+                        }
                     )
                     Text(
                         text = stringResource(id = R.string.login_password_reset_text),
                         style = typography.subtitle,
                         color = colors.loginCardSubtitle,
-                        modifier = Modifier.clickable { onEvent(LoginEvent.OnForgotPasswordClick) }
+                        modifier = Modifier.clickable {
+                            onEvent(LoginEvent.OnForgotPasswordClick)
+                            onForgotPasswordClick()
+                        }
                     )
                 }
 
@@ -147,7 +168,8 @@ private fun LoginContent(
                 TbcButton(
                     text = stringResource(id = R.string.login_button_text),
                     onClick = { onEvent(LoginEvent.OnLoginClicked) },
-                    enabled = !state.isLoading
+                    enabled = !state.isLoading,
+                    modifier = Modifier.testTag(LoginTestTags.LoginButton)
                 )
             }
 
@@ -162,7 +184,9 @@ fun LoginScreenPreview() {
     TbcTheme {
         LoginContent(
             state = LoginState(),
-            onEvent = {}
+            onEvent = {},
+            onRegisterClick = {},
+            onForgotPasswordClick = {}
         )
     }
 }
