@@ -41,7 +41,7 @@ fun TbcTextField(
 
     val borderColor = if (isError) colors.error else colors.loginFieldStroke
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = label,
             style = typography.subtitle,
@@ -49,7 +49,9 @@ fun TbcTextField(
             modifier = Modifier.padding(bottom = spacing.spacing8)
         )
 
+        // IMPORTANT: testTag must be on the editable node -> BasicTextField
         BasicTextField(
+            modifier = modifier.fillMaxWidth(),
             value = value,
             onValueChange = onValueChange,
             textStyle = typography.hint.copy(color = colors.loginFieldTitle),
