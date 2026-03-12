@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -68,6 +69,7 @@ private fun LoginContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .testTag("screen_login")
             .background(colors.loginBackground)
             .imePadding()
     ) {
@@ -103,7 +105,8 @@ private fun LoginContent(
                     placeholder = stringResource(id = R.string.login_email_label),
                     leadingIcon = icons.Email,
                     isError = state.emailError != null,
-                    errorMessage = state.emailError?.let { stringResource(id = it) }
+                    errorMessage = state.emailError?.let { stringResource(id = it) },
+                    modifier = Modifier.testTag("login_email")
                 )
 
                 Spacer(modifier = Modifier.height(spacing.spacing24))
@@ -119,7 +122,8 @@ private fun LoginContent(
                     onPasswordVisibilityClick = { onEvent(LoginEvent.OnPasswordToggle) },
                     visualTransformation = if (state.isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     isError = state.passwordError != null,
-                    errorMessage = state.passwordError?.let { stringResource(id = it) }
+                    errorMessage = state.passwordError?.let { stringResource(id = it) },
+                    modifier = Modifier.testTag("login_password")
                 )
 
                 Spacer(modifier = Modifier.height(spacing.spacing16))
@@ -147,7 +151,8 @@ private fun LoginContent(
                 TbcButton(
                     text = stringResource(id = R.string.login_button_text),
                     onClick = { onEvent(LoginEvent.OnLoginClicked) },
-                    enabled = !state.isLoading
+                    enabled = !state.isLoading,
+                    modifier = Modifier.testTag("login_submit")
                 )
             }
 
