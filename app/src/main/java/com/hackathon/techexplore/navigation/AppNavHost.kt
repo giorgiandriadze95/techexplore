@@ -11,6 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.hackathon.login.navigation.loginScreen
 import com.hackathon.navigation.Screen
+import com.hackathon.parenthome.navigation.parentHomeScreen
 import com.hackathon.ui.theme.TbcTheme
 
 @Composable
@@ -36,11 +37,11 @@ fun AppNavHost(
             }
         )
 
-        composable<Screen.ParentHome> {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Parent Home Screen", style = TbcTheme.typography.title)
+        parentHomeScreen(
+            onNavigateToDetails = {
+
             }
-        }
+        )
 
         composable<Screen.ChildHome> {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

@@ -20,7 +20,7 @@ object Validator {
     fun validatePassword(password: String): ValidationResult {
         return when {
             password.isBlank() -> ValidationResult.Error(R.string.error_empty_field)
-            password.length < 8 -> ValidationResult.Error(R.string.error_short_password)
+            password.length < 2 -> ValidationResult.Error(R.string.error_short_password)
             else -> ValidationResult.Success
         }
     }

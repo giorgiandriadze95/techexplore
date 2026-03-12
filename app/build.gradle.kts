@@ -74,6 +74,9 @@ dependencies {
     //login
     implementation(project(":features:login"))
 
+    //parent home
+    implementation(project(":features:parent:parenthome"))
+
     //jetpack compose
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")

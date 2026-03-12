@@ -75,6 +75,13 @@ dependencies {
     //core:navigation
     implementation(project(":core:navigation"))
 
+    //core:network
+    implementation(project(":core:network"))
+
+    //network
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+
     //navigation compose
     implementation("androidx.navigation:navigation-compose:2.9.7")
 
