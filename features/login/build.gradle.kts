@@ -80,4 +80,10 @@ dependencies {
 
     //kotlin serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+
+    // UI Testing
+    implementation("androidx.compose.ui:ui-test-manifest")
+
+    // UI Testing for Instrumentation
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
 }
