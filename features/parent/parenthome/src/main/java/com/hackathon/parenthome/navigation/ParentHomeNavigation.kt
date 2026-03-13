@@ -6,11 +6,11 @@ import com.hackathon.navigation.Screen
 import com.hackathon.parenthome.presentation.ParentHomeScreen
 
 fun NavGraphBuilder.parentHomeScreen(
-    onNavigateToDetails: () -> Unit
+    onNavigateToWishy: () -> Unit
 ) {
     composable<Screen.ParentHome> {
         ParentHomeScreen(
-            onNavigateToDetails = onNavigateToDetails
+            onNavigateToWishyDetails = onNavigateToWishy
         )
     }
 }

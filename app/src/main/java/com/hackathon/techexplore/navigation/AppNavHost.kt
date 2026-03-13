@@ -12,6 +12,7 @@ import androidx.navigation.compose.composable
 import com.hackathon.login.navigation.loginScreen
 import com.hackathon.navigation.Screen
 import com.hackathon.parenthome.navigation.parentHomeScreen
+import com.hackathon.parentwishy.navigation.parentWishyScreen
 import com.hackathon.ui.theme.TbcTheme
 
 @Composable
@@ -38,8 +39,14 @@ fun AppNavHost(
         )
 
         parentHomeScreen(
-            onNavigateToDetails = {
+            onNavigateToWishy = {
+                navController.navigate(Screen.ParentWishy)
+            }
+        )
 
+        parentWishyScreen(
+            onNavigateBack = {
+                navController.popBackStack()
             }
         )
 

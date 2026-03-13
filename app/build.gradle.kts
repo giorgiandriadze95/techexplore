@@ -77,6 +77,9 @@ dependencies {
     //parent home
     implementation(project(":features:parent:parenthome"))
 
+    //parent wishy
+    implementation(project(":features:parent:parentwishy"))
+
     //jetpack compose
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")

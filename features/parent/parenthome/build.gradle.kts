@@ -85,4 +85,13 @@ dependencies {
 
     // UI Testing for Instrumentation
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+
+    // Compose Material 3
+    implementation("androidx.compose.material3:material3")
+
+    // Foundation
+    implementation("androidx.compose.foundation:foundation")
+
+    // Lifecycle runtime
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.4")
 }

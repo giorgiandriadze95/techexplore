@@ -17,7 +17,16 @@ data class TbcColors(
     val loginFieldHint: Color,
     val loginButtonBackground: Color,
     val loginButtonText: Color,
-    val error: Color
+    val error: Color,
+    val primaryContainer: Color,
+    val homeBackground: Color,
+    val homeIconPencil: Color,
+    val homeIconCard: Color,
+    val progress: Color,
+    val review: Color,
+    val request: Color,
+    val done: Color,
+    val coin: Color
 )
 
 val LightTbcColors = TbcColors(
@@ -33,5 +42,14 @@ val LightTbcColors = TbcColors(
     loginFieldHint = Color(0xFF757575),
     loginButtonBackground = Color(0xFF03C6FF),
     loginButtonText = Color(0xFFFFFFFF),
-    error = Color(0xFFFF0000)
+    error = Color(0xFFFF0000),
+    primaryContainer = Color(0xFF1C1C1E),
+    homeBackground = Color(0xFF062244),
+    homeIconPencil = Color(0xFF0093FF),
+    homeIconCard = Color(0xFF4F3FE0),
+    progress = Color(0xFF00A3FF),
+    review = Color(0xFFFF9800),
+    request = Color(0xFFE91E63),
+    done = Color(0xFF4CAF50),
+    coin = Color(0xFFFF9800),
 )

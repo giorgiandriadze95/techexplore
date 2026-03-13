@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wishy">Wishy</string>
+    <string name="task">Task</string>
+    <string name="create_new_task">Create New Task</string>
+    <string name="save_task">Save Task</string>
+    <string name="tbc_kids">TBC Kids</string>
+    <string name="tasks_quantity">3/5 tasks</string>
+    <string name="percentage">60%</string>
+</resources>

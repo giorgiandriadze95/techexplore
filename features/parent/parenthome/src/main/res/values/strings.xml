@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tbc_bank">TBC BANK</string>
+    <string name="total_available">Total Available</string>
+    <string name="balance">12.78 ₾</string>
+    <string name="card">Card</string>
+    <string name="mc_gold">MC GOLD</string>
+    <string name="wishy">Wishy</string>
+    <string name="get_started">GET STARTED</string>
+    <string name="create_tasks">Create tasks for your kids</string>
+    <string name="loyalty_reward">Loyalty Reward</string>
+    <string name="earned_amount">Earned amount</string>
+    <string name="loyalty_balance">3.74 ₾</string>
+</resources>
