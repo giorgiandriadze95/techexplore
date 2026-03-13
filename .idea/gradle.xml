@@ -21,6 +21,7 @@
             <option value="$PROJECT_DIR$/features/login" />
             <option value="$PROJECT_DIR$/features/parent" />
             <option value="$PROJECT_DIR$/features/parent/parenthome" />
+            <option value="$PROJECT_DIR$/features/parent/parentwishy" />
           </set>
         </option>
       </GradleProjectSettings>

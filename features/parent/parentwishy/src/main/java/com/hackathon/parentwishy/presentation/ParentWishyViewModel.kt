@@ -9,14 +9,28 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-
 @HiltViewModel
 class ParentWishyViewModel @Inject constructor(
     private val repository: WishyRepository
 ) : BaseViewModel<ParentWishyState, ParentWishyEvent, ParentWishySideEffect>(ParentWishyState()) {
 
     init {
-        loadChildren(parentId = 1)
+        val initialChildren = listOf(
+            ChildUiModel(id = 2, name = "Alice", coins = 0, progress = 0f, taskSummary = "0 tasks"),
+            ChildUiModel(id = 3, name = "Bob", coins = 0, progress = 0f, taskSummary = "0 tasks"),
+            ChildUiModel(id = 4, name = "Charlie", coins = 0, progress = 0f, taskSummary = "0 tasks")
+        )
+
+        updateState { it.copy(
+            children = initialChildren,
+            selectedChildId = 2
+        )}
+
+        initialChildren.forEach { child ->
+            loadChildData(child.id)
+        }
+
+        loadTasks(2)
     }
 
     override fun onEvent(event: ParentWishyEvent) {
@@ -32,39 +46,47 @@ class ParentWishyViewModel @Inject constructor(
         }
     }
 
-    private fun loadChildren(parentId: Int) {
+    private fun loadChildData(childId: Int) {
         viewModelScope.launch {
-            updateState { it.copy(isLoading = true) }
-            val response = repository.getChildren(parentId)
-            if (response.isSuccessful) {
-                val list = response.body()?.map {
-                    ChildUiModel(
-                        id = it.id ?: 0,
-                        name = it.name ?: "Child",
-                        coins = it.totalCoins,
-                        progress = 0f,
-                        taskSummary = "0/0 tasks"
+            val balanceResponse = repository.getBalance(childId)
+            val tasksResponse = repository.getTasksByChild(childId)
+
+            if (balanceResponse.isSuccessful && tasksResponse.isSuccessful) {
+                val balance = balanceResponse.body()
+                val tasks = tasksResponse.body() ?: emptyList()
+
+                val totalTasks = tasks.size
+                val doneTasks = tasks.count { it.status == "Approved" }
+                val progressValue = if (totalTasks > 0) doneTasks.toFloat() / totalTasks else 0f
+
+                updateState { currentState ->
+                    currentState.copy(
+                        children = currentState.children.map { child ->
+                            if (child.id == childId) {
+                                child.copy(
+                                    coins = balance?.coinBalance ?: 0,
+                                    progress = progressValue,
+                                    taskSummary = "$doneTasks/$totalTasks tasks"
+                                )
+                            } else child
+                        }
                     )
-                } ?: emptyList()
-                updateState { it.copy(isLoading = false, children = list, selectedChildId = list.firstOrNull()?.id) }
-                list.firstOrNull()?.let { loadTasks(it.id) }
-            } else {
-                updateState { it.copy(isLoading = false) }
+                }
             }
         }
     }
 
     private fun loadTasks(childId: Int) {
         viewModelScope.launch {
+            updateState { it.copy(isLoading = true) }
             val response = repository.getTasksByChild(childId)
             if (response.isSuccessful) {
                 val rawTasks = response.body() ?: emptyList()
-
                 val tasks = rawTasks.map { dto ->
                     TaskUiModel(
                         id = dto.id ?: 0,
                         title = dto.taskTitle ?: "No Title",
-                        description = "",
+                        description = dto.description ?: "",
                         reward = dto.coinReward,
                         deadline = dto.createdAt?.substringBefore("T") ?: "",
                         status = when (dto.status) {
@@ -75,24 +97,9 @@ class ParentWishyViewModel @Inject constructor(
                         }
                     )
                 }
-
-                val doneTasks = tasks.count { it.status == TaskStatus.DONE }
-                val totalTasks = tasks.size
-                val progressValue = if (totalTasks > 0) doneTasks.toFloat() / totalTasks else 0f
-
-                updateState { currentState ->
-                    currentState.copy(
-                        tasks = tasks,
-                        children = currentState.children.map { child ->
-                            if (child.id == childId) {
-                                child.copy(
-                                    progress = progressValue,
-                                    taskSummary = "$doneTasks/$totalTasks tasks"
-                                )
-                            } else child
-                        }
-                    )
-                }
+                updateState { it.copy(isLoading = false, tasks = tasks) }
+            } else {
+                updateState { it.copy(isLoading = false) }
             }
         }
     }
@@ -106,8 +113,12 @@ class ParentWishyViewModel @Inject constructor(
                 type = "Household",
                 coinReward = reward
             )
-            if (repository.createTask(request).isSuccessful) {
-                state.value.selectedChildId?.let { loadTasks(it) }
+            val response = repository.createTask(request)
+            if (response.isSuccessful) {
+                state.value.selectedChildId?.let {
+                    loadChildData(it)
+                    loadTasks(it)
+                }
             }
         }
     }

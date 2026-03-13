@@ -1,8 +1,6 @@
 package com.hackathon.parentwishy.data.remote
 
-import com.hackathon.parentwishy.data.remote.model.ChildResponse
-import com.hackathon.parentwishy.data.remote.model.CreateTaskRequest
-import com.hackathon.parentwishy.data.remote.model.TaskResponse
+import com.hackathon.parentwishy.data.remote.model.*
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -15,4 +13,7 @@ interface WishyApi {
 
     @POST("tasks")
     suspend fun createTask(@Body request: CreateTaskRequest): Response<Unit>
+
+    @GET("coins/balance/{childId}")
+    suspend fun getBalance(@Path("childId") childId: Int): Response<BalanceResponse>
 }

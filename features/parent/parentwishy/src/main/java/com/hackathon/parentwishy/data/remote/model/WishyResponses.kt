@@ -1,5 +1,6 @@
 package com.hackathon.parentwishy.data.remote.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -12,14 +13,12 @@ data class ChildResponse(
 @Serializable
 data class TaskResponse(
     val id: Int? = null,
-    val taskId: Int? = null,
-    val taskTitle: String? = null,
-    val coinReward: Int = 0,
+    @SerialName("taskTitle") val taskTitle: String? = null,
+    @SerialName("coinReward") val coinReward: Int = 0,
     val childId: Int? = null,
-    val childName: String? = null,
     val status: String? = null,
-    val isRewardGranted: Boolean = false,
-    val createdAt: String? = null
+    val createdAt: String? = null,
+    val description: String? = null
 )
 
 @Serializable
@@ -29,4 +28,10 @@ data class CreateTaskRequest(
     val description: String,
     val type: String,
     val coinReward: Int
+)
+
+@Serializable
+data class BalanceResponse(
+    val coinBalance: Int,
+    val moneyBalance: Double
 )
